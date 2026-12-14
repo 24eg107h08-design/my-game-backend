@@ -1,6 +1,8 @@
 package com.apexvelocity.model;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 import java.time.Instant;
 
 @Entity
@@ -58,8 +60,8 @@ public class RaceHistory {
     @Column(name = "xp_earned", nullable = false)
     private long xpEarned = 0L;
 
-    @Lob
-    @Column(name = "replay_data", columnDefinition = "LONGTEXT")
+    @JdbcTypeCode(SqlTypes.LONGVARCHAR)
+    @Column(name = "replay_data")
     private String replayData;
 
     @Column(name = "raced_at", nullable = false, updatable = false)

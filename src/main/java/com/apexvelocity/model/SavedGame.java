@@ -1,6 +1,8 @@
 package com.apexvelocity.model;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 import java.time.Instant;
 
 @Entity
@@ -20,8 +22,8 @@ public class SavedGame {
     @Column(name = "save_version", nullable = false)
     private int saveVersion = 1;
 
-    @Lob
-    @Column(name = "save_data", nullable = false, columnDefinition = "LONGTEXT")
+    @JdbcTypeCode(SqlTypes.LONGVARCHAR)
+    @Column(name = "save_data", nullable = false)
     private String saveData;
 
     private String checksum;

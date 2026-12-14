@@ -1,6 +1,8 @@
 package com.apexvelocity.model;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 import java.time.Instant;
 
 @Entity
@@ -14,8 +16,8 @@ public class GameSettings {
     @JoinColumn(name = "user_id", unique = true)
     private User user;
 
-    @Lob
-    @Column(name = "settings_json", nullable = false, columnDefinition = "LONGTEXT")
+    @JdbcTypeCode(SqlTypes.LONGVARCHAR)
+    @Column(name = "settings_json", nullable = false)
     private String settingsJson;
 
     @Column(name = "updated_at", nullable = false)
